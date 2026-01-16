@@ -1,0 +1,67 @@
+# Python 관련
+*.pyc
+__pycache__/
+DB_BACKUP_GUIDE.md
+RAILWAY_MIGRATION_GUIDE_DETAILED.md
+env.example
+env.railway.example
+RAILWAY_ENV_VARIABLES.md
+RAILWAY_BUILD_FIX.md
+RAILWAY_DEPLOYMENT_GUIDE.md
+appleWeb_backup_20251021_182608.sql
+appleWeb_backup_20251021_182718.sql
+AWS_RDS_to_LOCAL_MIGRATION_GUIDE.txt
+prod(DEP).py
+
+.claude/
+.claude
+
+# Virtual Environment
+./.venv/
+.venv
+./.venv
+
+# .env
+./.env
+/.env
+.env
+
+
+
+# VSCode 설정
+.vscode/
+
+# 운영체제 별 설정 파일
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+appleWeb/logs
+./appleWeb/logs
+
+# Node_modules
+./appleWeb/node_modules/
+appleWeb/node_modules/
+
+# Database
+./appleWeb/db.sqlite3
+appleWeb/db.sqlite3
+
+# 불필요한 static
+appleWeb/static/images/review_images
+./appleWeb/static/images/review_images
+
+# 기타
+backup/
+blog.txt
+AWSCLIV2.pkg
+
+# 백업
+appleWeb/templates/management/(HOLD)management_special_lecture.html
+appleWeb/static/css/management/(HOLD)management_special_lecture.css
+
+# migrations
+
+appleWeb/common/migrations/*
+./appleWeb/common/migrations/*

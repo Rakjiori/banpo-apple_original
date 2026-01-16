@@ -1,0 +1,140 @@
+{% extends 'management/management_base.html' %}
+{% load static %}
+{% load filters %}
+
+{% block extra_css %}
+<link href="{% static 'css/management/management_student_detail.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="handover-detail-container mt-4">
+        <h1 class="mb-4 pb-2 border-bottom">{{ student.name }}의 정보</h1>
+    </div>
+
+    <div class="handover-detail-container">
+        <label class="form-label">학교</label>
+        <p class="form-control">{{ student.school }}</p>
+    </div>
+
+    <div class="handover-detail-container">
+        <label class="form-label">학년</label>
+        <p class="form-control">{{ student.grade }}</p>
+    </div>
+
+    <div class="handover-detail-container">
+        <label class="form-label">전화번호</label>
+        <div class="detail-content-wrapper">
+            <p class="form-control phone-display" id="phone-display">{% if student.phone %}{{ student.phone }}{% else %}-{% endif %}</p>
+            <input type="text" class="form-control phone-input hidden" id="phone-input" value="{% if student.phone %}{{ student.phone }}{% else %}{% endif %}" pattern="[0-9]*">
+            <div class="button-wrapper">
+                <button class="btn btn-secondary edit-btn" id="phone-edit-btn">수정</button>
+                <div class="btn-group hidden" id="phone-action-btns">
+                    <button class="btn btn-primary complete-btn">완료</button>
+                    <button class="btn btn-secondary cancel-btn">취소</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="handover-detail-container">
+        <label class="form-label">부모님 전화번호</label>
+        <div class="detail-content-wrapper">
+            <p class="form-control phone-display" id="parent-phone-display">{{ student.parent_phone }}</p>
+            <input type="text" class="form-control phone-input hidden" id="parent-phone-input" value="{{ student.parent_phone }}" pattern="[0-9]*">
+            <div class="button-wrapper">
+                <button class="btn btn-secondary edit-btn" id="parent-phone-edit-btn">수정</button>
+                <div class="btn-group hidden" id="parent-phone-action-btns">
+                    <button class="btn btn-primary complete-btn">완료</button>
+                    <button class="btn btn-secondary cancel-btn">취소</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="handover-detail-container">
+        <label class="form-label">잔여 수업 횟수</label>
+        <p class="form-control">{{ student.payment_count }}</p>
+    </div>
+
+    {% if student.latest_payment %}
+    <div class="handover-detail-container">
+        <label class="form-label">최근 결제 날짜</label>
+        <p class="form-control">{{ student.latest_payment|date_kor }}</p>
+    </div>
+    {% endif %}
+
+    {% if student.payment_request %}
+    <div class="handover-detail-container">
+        <label class="form-label">결제 요청</label>
+        <p class="form-control">필요</p>
+    </div>
+    {% endif %}
+
+    <div class="handover-detail-container mb-3">
+        <label class="form-label">수강 과목</label>
+        <div class="detail-content-wrapper">
+            <div class="form-control course-display" id="course-display">
+                {% for course in courses %}
+                    <div class="course-item" data-course-id="{{ course.id }}">
+                        <div class="course-text">{{ course.course_school }} {{ course.course_grade }} {{ course.course_subject|subject_kor }} {{ course.course_day }} {{ course.course_time|time_kor }}</div>
+                        <div class="course-edit hidden">
+                            <div class="course-edit-row">
+                                <select class="form-select school-select">
+                                    <option value="">학교 선택</option>
+                                </select>
+                                <select class="form-select grade-select">
+                                    <option value="">학년 선택</option>
+                                </select>
+                                <select class="form-select subject-select">
+                                    <option value="">과목 선택</option>
+                                </select>
+                                <select class="form-select day-select">
+                                    <option value="">요일 선택</option>
+                                </select>
+                                <select class="form-select time-select">
+                                    <option value="">시간 선택</option>
+                                </select>
+                                <button class="btn btn-danger delete-btn">삭제</button>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                <button class="btn btn-primary add-course-btn hidden">추가</button>
+            </div>
+            <div class="button-wrapper">
+                <button class="btn btn-secondary edit-btn" id="course-edit-btn">수정</button>
+                <div class="btn-group hidden" id="course-action-btns">
+                    <button class="btn btn-primary complete-btn">완료</button>
+                    <button class="btn btn-secondary cancel-btn">취소</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="handover-detail-container mb-3">
+        <label class="form-label">출석 기록</label>
+        <div class="form-control">
+            {% for attendance in attendances %}
+                <p class="nomargin">{{ attendance.date|date_kor }} {{attendance.course.course_day}} {{ attendance.course|course_kor }}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="handover-detail-container mb-3">
+        <label class="form-label">결석 기록</label>
+        <div class="form-control">
+            {% for absence in absences %}
+                <p class="nomargin">{{ absence.date|date_kor }} {{ absence.course.course_day }} {{ absence.course|course_kor }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="user-school" value="{{ student.school }}">
+<input type="hidden" id="user-grade" value="{{ student.grade }}">
+{% endblock %}
+
+{% block extra_scripts %}
+    <script type="module" src="{% static 'scripts/management/management_student_detail.js' %}"></script>
+{% endblock %}
